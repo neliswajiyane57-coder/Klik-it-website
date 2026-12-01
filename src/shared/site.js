@@ -4,6 +4,34 @@ const contactDetails = Object.freeze({
   defaultWhatsAppMessage: "Hello KLIK I.T., I'd like to enquire about your services.",
 });
 
+const tawkScriptUrl = 'https://embed.tawk.to/6b0ebb1889756f3cb11f91b1/1k8ooln49';
+
+function initializeTawkWidget() {
+  const alreadyInstalled = Array.from(document.scripts).some(
+    (script) => script.src === tawkScriptUrl,
+  );
+
+  if (window.__klikTawkInstalled || alreadyInstalled) {
+    return;
+  }
+
+  window.__klikTawkInstalled = true;
+
+  const bootstrap = document.createElement('script');
+  bootstrap.type = 'text/javascript';
+  bootstrap.textContent = `var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='${tawkScriptUrl}';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();`;
+
+  document.body.append(bootstrap);
+}
+
 export function initializeSite() {
   const root = document.documentElement;
   root.classList.replace('no-js', 'js');
@@ -71,4 +99,6 @@ export function initializeSite() {
   document.querySelectorAll('#current-year').forEach((year) => {
     year.textContent = String(new Date().getFullYear());
   });
+
+  initializeTawkWidget();
 }
