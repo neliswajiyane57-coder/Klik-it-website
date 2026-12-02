@@ -882,6 +882,13 @@ h3 {
   border-top: 1px solid #ececf0;
 }
 
+.footer-registration {
+  display: block;
+  margin-top: 0.35rem;
+  color: #666a72;
+  font-size: 0.76rem;
+}
+
 @media (max-width: 980px) {
   .header-inner {
     gap: 1.25rem;
